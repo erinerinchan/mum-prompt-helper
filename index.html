@@ -26,12 +26,31 @@
       </header>
 
       <section class="card controls" aria-label="Input area">
+        <h2 class="section__title" data-i18n="createSectionTitle">Create Prompt</h2>
         <p class="controls__steps" data-i18n="stepGuide">
           Step 1: Describe what you want. Step 2: Tap Generate.
         </p>
         <p class="controls__note" data-i18n="requiredNote">
           Only Task is required. Others help improve results.
         </p>
+
+        <div class="field field--secondary">
+          <label for="presetRow" data-i18n="presetLabel">Quick start</label>
+          <div id="presetRow" class="preset-row" role="group" aria-label="Quick start presets">
+            <button type="button" class="preset-btn" data-preset="post" data-i18n="presetPost">
+              Post
+            </button>
+            <button type="button" class="preset-btn" data-preset="reply" data-i18n="presetReply">
+              Reply
+            </button>
+            <button type="button" class="preset-btn" data-preset="email" data-i18n="presetEmail">
+              Email
+            </button>
+            <button type="button" class="preset-btn" data-preset="ideas" data-i18n="presetIdeas">
+              Ideas
+            </button>
+          </div>
+        </div>
 
         <div class="field field--task">
           <label for="task">
@@ -81,6 +100,16 @@
           </select>
         </div>
 
+        <div class="field field--secondary">
+          <label for="targetAi" data-i18n="targetAiLabel">Target AI (optional)</label>
+          <select id="targetAi" aria-label="Target AI">
+            <option value="auto" data-i18n="targetAiAuto">Auto</option>
+            <option value="chatgpt" data-i18n="targetAiChatGPT">ChatGPT</option>
+            <option value="claude" data-i18n="targetAiClaude">Claude</option>
+            <option value="gemini" data-i18n="targetAiGemini">Gemini</option>
+          </select>
+        </div>
+
         <button id="generateBtn" type="button" class="btn" data-i18n="generateButton">
           Generate Prompts
         </button>
@@ -94,12 +123,29 @@
       </section>
 
       <section class="card results">
+        <h2 class="section__title" data-i18n="resultsSectionTitle">Results</h2>
+        <p id="statusLine" class="status-line" aria-live="polite"></p>
         <h2 class="results__title" data-i18n="resultsTitle">Results</h2>
         <p id="assumptionLine" class="results__assumptions" aria-live="polite"></p>
         <p id="resultsHint" class="results__hint" data-i18n="resultsHint">
           Your generated prompts will appear here.
         </p>
         <ul id="resultsList" class="results__list" aria-live="polite"></ul>
+      </section>
+
+      <section class="card saved-prompts">
+        <h2 class="section__title" data-i18n="savedSectionTitle">Saved Prompts</h2>
+        <p class="saved-prompts__hint" data-i18n="savedHint">
+          Save useful prompts and quickly load them again later.
+        </p>
+        <input
+          id="savedSearch"
+          class="saved-prompts__search"
+          type="text"
+          data-i18n-placeholder="savedSearchPlaceholder"
+          placeholder="Search saved prompts"
+        />
+        <ul id="savedList" class="saved-prompts__list" aria-live="polite"></ul>
       </section>
     </main>
 
