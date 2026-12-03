@@ -1,0 +1,463 @@
+:root {
+  --bg: #fffaf6;
+  --card: #ffffff;
+  --text: #4a3e38;
+  --muted: #796c63;
+  --primary: #c97745;
+  --primary-hover: #b86837;
+  --border: #efdfd2;
+  --shadow: 0 4px 12px rgba(130, 86, 59, 0.08);
+  --radius: 18px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.78;
+  font-size: clamp(17px, 1.6vw, 19px);
+}
+
+.app {
+  width: min(820px, 100% - 1.2rem);
+  margin: 1.4rem auto 2.4rem;
+  display: grid;
+  gap: 1.4rem;
+}
+
+.topbar {
+  display: flex;
+  justify-content: center;
+}
+
+.topbar__language {
+  display: grid;
+  gap: 0.5rem;
+  width: min(320px, 100%);
+  text-align: center;
+}
+
+.app__header {
+  text-align: center;
+  margin-block: 0.15rem 0.1rem;
+}
+
+.app__title {
+  margin: 0 0 0.55rem;
+  font-size: clamp(2.15rem, 5vw, 3rem);
+  line-height: 1.22;
+}
+
+.app__subtitle {
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(1.08rem, 2.35vw, 1.32rem);
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.45rem;
+}
+
+.controls {
+  display: grid;
+  gap: 1.2rem;
+}
+
+.controls__steps {
+  margin: 0 0 0.2rem;
+  color: #6a564b;
+  font-size: 0.98rem;
+  font-weight: 600;
+  white-space: pre-line;
+}
+
+.controls__note {
+  margin: 0;
+  color: #7a675d;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.field {
+  display: grid;
+  gap: 0.52rem;
+}
+
+.field__helper {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.96rem;
+}
+
+.field__error {
+  margin: 0;
+  color: #b24928;
+  font-size: 0.97rem;
+  font-weight: 600;
+  min-height: 1.2em;
+}
+
+label {
+  font-weight: 600;
+  font-size: 1.08rem;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  border: 2px solid #ead8ca;
+  border-radius: 15px;
+  padding: 1rem 1.05rem;
+  font: inherit;
+  color: var(--text);
+  background: #fffefd;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.field--task textarea {
+  min-height: 220px;
+}
+
+input:focus,
+select:focus,
+textarea:focus,
+.btn:focus {
+  outline: 4px solid rgba(201, 119, 69, 0.24);
+  outline-offset: 1px;
+}
+
+.btn {
+  border: none;
+  border-radius: 15px;
+  background: var(--primary);
+  color: #fff;
+  padding: 1.15rem 1.3rem;
+  font-size: 1.24rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+  width: 100%;
+}
+
+.btn:hover {
+  background: var(--primary-hover);
+  box-shadow: 0 5px 12px rgba(184, 104, 55, 0.26);
+}
+
+.btn:disabled {
+  cursor: wait;
+  opacity: 0.72;
+  box-shadow: none;
+}
+
+.btn--secondary {
+  background: #f2e4d8;
+  color: #6d5549;
+}
+
+.btn--secondary:hover {
+  background: #ecd8c8;
+  box-shadow: none;
+}
+
+.required-mark {
+  margin-left: 0.4rem;
+  color: #8d5f48;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.field--secondary label {
+  color: #65564f;
+  font-size: 1.02rem;
+}
+
+.field--secondary input,
+.field--secondary textarea,
+.field--secondary select {
+  border-color: #efdfd2;
+  background: #fffdfa;
+}
+
+.tip-text {
+  margin: 0;
+  color: #6f5f54;
+  font-size: 0.95rem;
+  background: #fff7f0;
+  border: 1px solid #f1dfd1;
+  border-radius: 12px;
+  padding: 0.8rem 0.95rem;
+}
+
+.results__title {
+  margin: 0 0 0.35rem;
+  font-size: 1.32rem;
+}
+
+.results__hint {
+  margin: 0 0 1rem;
+  color: var(--muted);
+  font-size: 1.03rem;
+}
+
+.results__assumptions {
+  margin: 0 0 0.45rem;
+  color: #7a6559;
+  font-size: 0.96rem;
+}
+
+.results__assumptions[hidden] {
+  display: none;
+}
+
+.results__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1.15rem;
+}
+
+.prompt-item {
+  border: 1px solid #f0dece;
+  border-radius: 15px;
+  background: #fffcf9;
+  padding: 1.1rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.prompt-item:hover {
+  border-color: #e8ceb9;
+  box-shadow: 0 5px 12px rgba(130, 86, 59, 0.1);
+}
+
+.prompt-item:focus {
+  outline: 4px solid rgba(201, 119, 69, 0.24);
+  outline-offset: 2px;
+}
+
+.prompt-item.is-copied {
+  border-color: #c97745;
+  background: #fff5ec;
+}
+
+.prompt-item__title {
+  margin: 0 0 0.4rem;
+  font-size: 1.14rem;
+  font-weight: 700;
+  color: #7f5946;
+}
+
+.prompt-item__strategy {
+  margin: 0 0 0.35rem;
+  color: #6a5145;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.prompt-item__difference {
+  margin: 0 0 0.6rem;
+  color: #8d7467;
+  font-size: 0.93rem;
+}
+
+.prompt-item__meta {
+  margin: 0 0 0.55rem;
+  color: #836f62;
+  font-size: 0.96rem;
+}
+
+.prompt-item__copied {
+  display: inline-block;
+  margin: 0 0 0.55rem;
+  padding: 0.26rem 0.68rem;
+  border-radius: 999px;
+  background: #f5d6be;
+  color: #6c4734;
+  font-size: 0.93rem;
+  font-weight: 700;
+}
+
+.prompt-item__text {
+  margin: 0 0 0.35rem;
+  white-space: pre-wrap;
+  font-size: 1.04rem;
+}
+
+.prompt-item__preview {
+  margin: 0 0 0.5rem;
+  color: #594b44;
+  font-size: 1rem;
+  white-space: pre-wrap;
+}
+
+.prompt-item__text[hidden] {
+  display: none;
+}
+
+.prompt-item__actions {
+  margin-top: 0.8rem;
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.copy-btn {
+  border: 1px solid #e8cdbb;
+  border-radius: 12px;
+  background: #fff3e7;
+  color: #704e3c;
+  padding: 0.55rem 0.9rem;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.toggle-btn {
+  border: 1px solid #e8cdbb;
+  border-radius: 12px;
+  background: #fff;
+  color: #70574b;
+  padding: 0.55rem 0.9rem;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.toggle-btn:hover {
+  background: #fff5ec;
+}
+
+.copy-btn:hover {
+  background: #fce7d7;
+}
+
+.copy-btn:focus {
+  outline: 4px solid rgba(201, 119, 69, 0.24);
+  outline-offset: 1px;
+}
+
+.field--error textarea {
+  border-color: #cc6c47;
+}
+
+@media (min-width: 760px) {
+  .app {
+    margin: 2.15rem auto 3rem;
+    gap: 1.55rem;
+  }
+
+  .card {
+    padding: 1.6rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .app {
+    width: min(100% - 1rem, 820px);
+  }
+
+  .card {
+    padding: 1.25rem;
+  }
+}
+
+@media (max-width: 640px) {
+  body {
+    font-size: 18px;
+  }
+
+  .app {
+    width: min(100% - 0.75rem, 700px);
+    gap: 1.1rem;
+    margin: 1rem auto 1.6rem;
+  }
+
+  .card {
+    padding: 1.1rem;
+  }
+
+  .app__title {
+    font-size: clamp(1.7rem, 7vw, 2.2rem);
+    line-height: 1.28;
+  }
+
+  .app__subtitle {
+    font-size: clamp(1rem, 3.8vw, 1.14rem);
+  }
+
+  .topbar__language {
+    width: min(360px, 100%);
+  }
+
+  .controls {
+    gap: 1.05rem;
+  }
+
+  .field--task textarea {
+    min-height: 180px;
+  }
+
+  .btn {
+    font-size: 1.08rem;
+    padding: 1rem 1rem;
+  }
+
+  .prompt-item {
+    padding: 0.95rem;
+  }
+
+  .prompt-item__actions {
+    gap: 0.5rem;
+  }
+
+  .copy-btn,
+  .toggle-btn {
+    flex: 1 1 170px;
+    text-align: center;
+  }
+}
+
+@media (max-width: 400px) {
+  .app {
+    width: min(100% - 0.55rem, 700px);
+  }
+
+  .card {
+    padding: 1rem;
+  }
+
+  .results__hint,
+  .results__assumptions,
+  .controls__note,
+  .tip-text {
+    font-size: 0.92rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

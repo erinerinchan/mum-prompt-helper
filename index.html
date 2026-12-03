@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prompt Writing Assistant</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="topbar">
+        <div class="topbar__language">
+          <label for="language" data-i18n="languageLabel">Language</label>
+          <select id="language" aria-label="Language">
+            <option value="en">English</option>
+            <option value="zh-TW">繁體中文</option>
+          </select>
+        </div>
+      </section>
+
+      <header class="app__header">
+        <h1 class="app__title" data-i18n="title">Prompt Writing Assistant</h1>
+        <p class="app__subtitle" data-i18n="subtitle">
+          Turn simple keywords into clear, high-quality prompts.
+        </p>
+      </header>
+
+      <section class="card controls" aria-label="Input area">
+        <p class="controls__steps" data-i18n="stepGuide">
+          Step 1: Describe what you want. Step 2: Tap Generate.
+        </p>
+        <p class="controls__note" data-i18n="requiredNote">
+          Only Task is required. Others help improve results.
+        </p>
+
+        <div class="field field--task">
+          <label for="task">
+            <span data-i18n="taskLabel">Task</span>
+            <span class="required-mark" data-i18n="requiredMark">(Required)</span>
+          </label>
+          <textarea
+            id="task"
+            rows="4"
+            data-i18n-placeholder="taskPlaceholder"
+            placeholder="Example: Write a short social post to promote today's fresh bread"
+          ></textarea>
+          <p class="field__helper" data-i18n="taskHelper">
+            Describe what you want in one or two simple sentences.
+          </p>
+          <p id="taskError" class="field__error" aria-live="polite"></p>
+        </div>
+
+        <div class="field field--secondary">
+          <label for="persona" data-i18n="personaLabel">AI role</label>
+          <input
+            id="persona"
+            type="text"
+            data-i18n-placeholder="personaPlaceholder"
+            placeholder="Example: Friendly bakery marketing assistant"
+          />
+        </div>
+
+        <div class="field field--secondary">
+          <label for="context" data-i18n="contextLabel">Extra details</label>
+          <textarea
+            id="context"
+            rows="3"
+            data-i18n-placeholder="contextPlaceholder"
+            placeholder="Example: Audience is local families. Keep it warm and easy to understand."
+          ></textarea>
+        </div>
+
+        <div class="field field--secondary">
+          <label for="format" data-i18n="formatLabel">Result style</label>
+          <select id="format" aria-label="Output format">
+            <option value="auto" data-i18n="formatOptionAuto">Auto (recommended)</option>
+            <option value="paragraph" data-i18n="formatOptionParagraph">Paragraph</option>
+            <option value="bullets" data-i18n="formatOptionBullets">Bullet points</option>
+            <option value="table" data-i18n="formatOptionTable">Table</option>
+            <option value="steps" data-i18n="formatOptionSteps">Step-by-step list</option>
+          </select>
+        </div>
+
+        <button id="generateBtn" type="button" class="btn" data-i18n="generateButton">
+          Generate Prompts
+        </button>
+        <button id="resetBtn" type="button" class="btn btn--secondary" data-i18n="resetButton">
+          Clear Form
+        </button>
+
+        <p class="tip-text" data-i18n="tipText">
+          Tip: You can leave Persona, Context, or Format blank. We will help fill in the rest.
+        </p>
+      </section>
+
+      <section class="card results">
+        <h2 class="results__title" data-i18n="resultsTitle">Results</h2>
+        <p id="assumptionLine" class="results__assumptions" aria-live="polite"></p>
+        <p id="resultsHint" class="results__hint" data-i18n="resultsHint">
+          Your generated prompts will appear here.
+        </p>
+        <ul id="resultsList" class="results__list" aria-live="polite"></ul>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
